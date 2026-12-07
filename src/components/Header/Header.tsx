@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
   { id: "projects", label: "프로젝트" },
-  { id: "experience", label: "실무 경험" },
+  { id: "experience", label: "경력" },
   { id: "core", label: "역량" },
   { id: "skills", label: "기술" },
   { id: "feedback", label: "후기" },
