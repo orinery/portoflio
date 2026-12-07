@@ -19,10 +19,10 @@ function App() {
       <DarkModeProvider />
       <Layout>
         <Intro />
+        <Projects />
+        <Experience />
         <IntroDetail />
         <Skills />
-        <Experience />
-        <Projects />
         <Feedback />
         <Contact />
       </Layout>

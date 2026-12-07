@@ -38,8 +38,8 @@ const Experience = () => {
       <div className="section-inner">
         <div className="section-head" data-reveal>
           <div>
-            <div className="section-kicker">03 / CAREER</div>
-            <h2>경력</h2>
+            <div className="section-kicker">02 / CAREER</div>
+            <h2>실무 경험</h2>
           </div>
           <p className="section-desc">
             맡은 일을 총괄하고, 반복을 제거하고, 성과로 이어지게 했습니다.

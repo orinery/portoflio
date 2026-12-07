@@ -23,7 +23,7 @@ const Projects = () => {
       <div className="section-inner">
         <div className="section-head" data-reveal>
           <div>
-            <div className="section-kicker">04 / WORK</div>
+            <div className="section-kicker">01 / WORK</div>
             <h2>프로젝트</h2>
           </div>
           <p className="section-desc">
