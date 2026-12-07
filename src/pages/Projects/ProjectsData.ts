@@ -18,6 +18,7 @@ export interface Project {
   mobileImg?: string;                          // 대표 카드에서 폰 프레임으로 겹쳐 보일 모바일 화면
   previewUrl?: string;                         // 대표 카드 브라우저 주소창에 표시할 주소
   archive?: ArchivePage[];                     // 전체 길이 캡처 (페이지가 내려가도 볼 수 있게)
+  archiveShortcuts?: number;                   // 카드에 바로가기 버튼으로 보여줄 archive 앞쪽 개수
   archivedAt?: string;                         // 캡처한 시점 (예: "2026.11")
   isLive?: boolean;                            // false면 라이브 링크를 숨기고 "프로모션 종료" 표기
 }
@@ -27,6 +28,8 @@ export interface ArchivePage {
   label: string;
   pc: string[];
   mo: string[];
+  motion?: { pc: string; mo: string };         // 진입 애니메이션 녹화 영상 (정지 캡처로는 안 보이는 부분)
+  capturedAt?: string;                         // 이 페이지만 캡처 시점이 다를 때
 }
 
 // 카드 대신 한 줄로만 남기는 학습용 프로젝트
@@ -57,34 +60,42 @@ export const projectsData: Project[] = [
     startDate: "26.02",
     endDate: "현재",
     type: "실무 프로젝트",
-    description: "여행 예약 플랫폼의 기획전 페이지. 디자이너 시안을 받아 2~3일 안에 PC·모바일 반응형으로 퍼블리싱하고, Swiper 슬라이드와 스크롤 등장 애니메이션을 구현했습니다. 칭다오 기획전은 국문·영문 페이지를 함께 작업했습니다.",
+    description: "여행 예약 플랫폼의 기획전 페이지. 디자이너 시안을 받아 2~3일 안에 PC·모바일 반응형으로 퍼블리싱하고, Swiper 슬라이드와 스크롤 등장 애니메이션을 구현했습니다. 연말 호캉스는 문이 열리는 히어로와 눈 내리는 효과, 태국 제철은 떠다니는 버블, 칭다오는 흔들리는 스티커와 흐르는 띠 배너를 CSS 키프레임으로 만들었습니다.",
     techStack: ["HTML", "SCSS", "jQuery", "Swiper", "PHP(Smarty)"],
     img: "/assets/campaigns-mockup.webp",
-    imgAlt: "칭다오·겨울 치앙마이 기획전의 PC 화면과 모바일 화면 목업",
+    imgAlt: "연말 호캉스·태국 제철 기획전의 PC 화면과 모바일 화면 목업",
     wide: true,
     credit: "디자인 사내 디자이너 · 퍼블리싱 본인",
-    liveLinks: [
-      { label: "칭다오 KO", url: "https://www.monkeytravel.com/world/ko/curation/curation_list.php?curation_id=212" },
-      { label: "칭다오 EN", url: "https://www.monkeytravel.com/world/en/curation/curation_list.php?curation_id=212" },
-      { label: "겨울 치앙마이", url: "https://www.monkeytravel.com/th/ko/curation/curation_list.php?curation_id=25" },
-    ],
-    isLive: true,
-    archivedAt: "2026.11",
+    // 기간 한정 이벤트라 라이브 링크는 두지 않음. 카드 버튼은 보관본(모달)의 해당 탭을 엶
+    archiveShortcuts: 3,
+    archivedAt: "2026.12",
     archive: [
       {
-        label: "칭다오 KO",
+        label: "연말 호캉스",
+        pc: [1, 2].map((n) => `/assets/archive/newyear-hotel-ko-pc-full-${n}.webp`),
+        mo: [1, 2].map((n) => `/assets/archive/newyear-hotel-ko-mo-full-${n}.webp`),
+        motion: {
+          pc: "/assets/archive/motion/newyear-hotel-pc.mp4",
+          mo: "/assets/archive/motion/newyear-hotel-mo.mp4",
+        },
+      },
+      {
+        label: "태국 제철",
+        pc: [1, 2, 3, 4].map((n) => `/assets/archive/thai-season-ko-pc-full-${n}.webp`),
+        mo: [1, 2, 3, 4, 5, 6, 7].map((n) => `/assets/archive/thai-season-ko-mo-full-${n}.webp`),
+        motion: {
+          pc: "/assets/archive/motion/thai-season-pc.mp4",
+          mo: "/assets/archive/motion/thai-season-mo.mp4",
+        },
+      },
+      {
+        label: "칭다오",
         pc: ["/assets/archive/qingdao-ko-pc-full.webp"],
-        mo: ["/assets/archive/qingdao-ko-mo-full.webp"],
-      },
-      {
-        label: "칭다오 EN",
-        pc: ["/assets/archive/qingdao-en-pc-full.webp"],
-        mo: ["/assets/archive/qingdao-en-mo-full.webp"],
-      },
-      {
-        label: "겨울 치앙마이",
-        pc: [1, 2, 3].map((n) => `/assets/archive/chiangmai-ko-pc-full-${n}.webp`),
-        mo: [1, 2, 3, 4, 5, 6].map((n) => `/assets/archive/chiangmai-ko-mo-full-${n}.webp`),
+        mo: [1, 2].map((n) => `/assets/archive/qingdao-ko-mo-full-${n}.webp`),
+        motion: {
+          pc: "/assets/archive/motion/qingdao-ko-pc.mp4",
+          mo: "/assets/archive/motion/qingdao-ko-mo.mp4",
+        },
       },
     ],
   },

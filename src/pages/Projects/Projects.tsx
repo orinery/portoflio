@@ -7,12 +7,16 @@ import ArchiveModal from "./ArchiveModal";
 
 const shortType = (type: string) => type.replace(" 프로젝트", "");
 
+const hasMotion = (project: Project) =>
+  project.archive?.some((page) => page.motion) ?? false;
+
 const hostFromUrl = (url: string) =>
   url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 const Projects = () => {
   const [featured, ...rest] = projectsData;
-  const [archiveOf, setArchiveOf] = useState<Project | null>(null);
+  // 모달로 연 프로젝트와 처음 보여줄 기획전 탭
+  const [archiveOf, setArchiveOf] = useState<{ project: Project; page: number } | null>(null);
 
   return (
     <section id="projects" className="projects-section section-block">
@@ -146,11 +150,24 @@ const Projects = () => {
                       <button
                         type="button"
                         className="link-archive"
-                        onClick={() => setArchiveOf(project)}
+                        onClick={() => setArchiveOf({ project, page: 0 })}
                       >
-                        전체 화면 보기
+                        {hasMotion(project) ? "모션·전체 화면 보기" : "전체 화면 보기"}
                       </button>
                     )}
+                    {/* 기간 한정 페이지는 내려갈 수 있어 외부 링크 대신 보관본(모달)의 해당 탭으로 연결 */}
+                    {project.archive
+                      ?.slice(0, project.archiveShortcuts ?? 0)
+                      .map((page, i) => (
+                        <button
+                          key={page.label}
+                          type="button"
+                          className="link-demo"
+                          onClick={() => setArchiveOf({ project, page: i })}
+                        >
+                          {page.label}
+                        </button>
+                      ))}
                     {project.isLive !== false &&
                       project.liveLinks?.map((link) => (
                       <a
@@ -198,7 +215,7 @@ const Projects = () => {
                   <span className="project-private">
                     {project.isLive === false
                       ? `${project.archivedAt} 캡처 · 프로모션 종료`
-                      : `라이브 페이지 · ${project.archivedAt} 전체 화면 캡처 보관`}
+                      : `기간 한정 프로모션 · 전체 화면 캡처${hasMotion(project) ? "·모션 영상" : ""}으로 보관`}
                   </span>
                 )}
               </div>
@@ -206,11 +223,13 @@ const Projects = () => {
           ))}
         </div>
 
-        {archiveOf?.archive && (
+        {archiveOf?.project.archive && (
           <ArchiveModal
-            title={archiveOf.name}
-            pages={archiveOf.archive}
-            archivedAt={archiveOf.archivedAt}
+            key={`${archiveOf.project.name}-${archiveOf.page}`}
+            title={archiveOf.project.name}
+            pages={archiveOf.project.archive}
+            initialPage={archiveOf.page}
+            archivedAt={archiveOf.project.archivedAt}
             onClose={() => setArchiveOf(null)}
           />
         )}
