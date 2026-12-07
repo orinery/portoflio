@@ -39,11 +39,11 @@ const COMPETENCIES = [
 
 const IntroDetail = () => {
   return (
-    <section className="core-section">
+    <section className="core-section section-block" id="core">
       <div className="section-inner">
         <div className="section-head" data-reveal>
           <div>
-            <div className="section-kicker">01 / CORE</div>
+            <div className="section-kicker">03 / CORE</div>
             <h2>핵심 역량</h2>
           </div>
           <p className="section-desc">

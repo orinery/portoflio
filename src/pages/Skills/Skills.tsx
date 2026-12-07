@@ -15,7 +15,7 @@ export default function SkillSection() {
       <div className="section-inner">
         <div className="section-head" data-reveal>
           <div>
-            <div className="section-kicker">02 / STACK</div>
+            <div className="section-kicker">04 / STACK</div>
             <h2>기술 스택 &amp; 도구</h2>
           </div>
           <p className="section-desc">
