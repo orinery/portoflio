@@ -116,11 +116,30 @@
 
     &.mo { max-width: 390px; }
 
-    img {
+    img,
+    video {
       display: block;
       width: 100%;
       height: auto;
     }
+
+    // 영상은 모달 높이 안에 한 화면으로 들어오게
+    &.motion {
+      background: #0d0e11;
+
+      &.pc { max-width: calc((min(88vh, 960px) - 220px) * 1280 / 800); }
+      &.mo { max-width: min(390px, calc((min(88vh, 960px) - 220px) * 390 / 844)); }
+    }
+  }
+
+  .motion-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: globals.$color-primary;
+    vertical-align: 2px;
   }
 
   @media (max-width: 600px) {

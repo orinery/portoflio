@@ -366,12 +366,20 @@
         margin-top: 12px;
       }
 
-      a {
+      a,
+      button.link-demo {
         font-size: 12.5px;
         font-weight: 600;
         text-decoration: none;
         padding-bottom: 1px;
         transition: color globals.$dur-instant, border-color globals.$dur-instant;
+      }
+
+      // 보관본 탭 바로가기 (링크와 같은 모양의 버튼)
+      button.link-demo {
+        padding: 0 0 1px;
+        background: none;
+        cursor: pointer;
       }
 
       .link-demo {
