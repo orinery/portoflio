@@ -20,12 +20,22 @@ const Intro = () => {
               <span className="line-inner accent">반복은 없앱니다.</span>
             </span>
           </h1>
-          <p>
-            여행 플랫폼에서 기획전을 퍼블리싱하고, 동료들이 업무에 쓰는 가격
-            계산기를 만들었습니다. 개인 서비스 ‘월급의 정석’은 AI와 함께
-            만들고,{" "}
-            <strong>계산 결과는 테스트로 직접 확인하며 다듬었습니다.</strong>
-          </p>
+          <div className="intro-desc">
+            <p>
+              상품마다 <strong>15~25분씩 소요되던 가격 계산 업무</strong>를 웹
+              도구로 구현해 <strong>담당 팀 전원이 사용하는 서비스</strong>로
+              발전시켰습니다.
+            </p>
+            <p>
+              디지털 교과서 개발 프로젝트에서는 작업 프로세스를 개선해{" "}
+              <strong>팀의 야근을 줄이고</strong> 개발 효율을 높였습니다.
+            </p>
+            <p>
+              AI를 활용해 구현의 속도를 높이고,{" "}
+              <strong>코드와 결과를 직접 검증하며</strong> 실제로 쓰이는
+              서비스를 만듭니다.
+            </p>
+          </div>
           <div className="intro-buttons">
             <a href="#projects" className="btn-primary">
               프로젝트 보기 <span className="arrow" aria-hidden="true">→</span>

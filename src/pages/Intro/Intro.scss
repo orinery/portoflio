@@ -17,17 +17,14 @@
 }
 
 // ===== Hero 로드 시퀀스 =====
-// kicker 0 → 1행 80 → 2행 180 → 본문 320 → 버튼 420 → STATUS 카드 500 → 행 640~850 → 점 깜빡임 1300
+// 문구(kicker·제목·본문·버튼)는 처음부터 보이게 둡니다. 애니메이션이 늦거나 멈추는
+// 환경(저사양 모바일 등)에서도 빈 화면이 되지 않도록, 장식 요소만 움직입니다.
+// 강조 밑줄 200 → STATUS 카드 200 → 행 340~550 → 점 깜빡임 1000
 $hero-seq: (
-  kicker: 0ms,
-  line-1: 80ms,
-  line-2: 180ms,
-  accent: 650ms,
-  body: 320ms,
-  buttons: 420ms,
-  card: 500ms,
-  rows: 640ms,
-  dot: 1300ms,
+  accent: 200ms,
+  card: 200ms,
+  rows: 340ms,
+  dot: 1000ms,
 );
 
 .intro-section {
@@ -86,12 +83,18 @@ $hero-seq: (
       }
     }
 
+    .intro-desc {
+      max-width: 560px;
+      margin: 0 0 38px;
+    }
+
     p {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.75;
       color: globals.$ink-2;
-      max-width: 540px;
-      margin: 0 0 38px;
+      margin: 0;
+
+      & + p { margin-top: 12px; }
 
       strong {
         color: globals.$ink;
@@ -215,26 +218,9 @@ $hero-seq: (
 
   // ----- 로드 시퀀스 (모션 허용 시에만) -----
   @include globals.motion-safe {
-    .kicker {
-      animation: reveal-up globals.$dur-reveal globals.$ease-out map.get($hero-seq, kicker) backwards;
-    }
-
-    h1 .line:nth-child(1) .line-inner {
-      animation: line-up 700ms globals.$ease-out map.get($hero-seq, line-1) backwards;
-    }
-
-    h1 .line:nth-child(2) .line-inner {
-      animation:
-        line-up 700ms globals.$ease-out map.get($hero-seq, line-2) backwards,
-        accent-draw globals.$dur-reveal globals.$ease-out map.get($hero-seq, accent) backwards;
-    }
-
-    .intro-content p {
-      animation: reveal-up globals.$dur-reveal globals.$ease-out map.get($hero-seq, body) backwards;
-    }
-
-    .intro-buttons {
-      animation: reveal-up globals.$dur-reveal globals.$ease-out map.get($hero-seq, buttons) backwards;
+    // 글자는 그대로 보이고, 강조 밑줄만 왼쪽에서 그어짐
+    h1 .accent {
+      animation: accent-draw globals.$dur-reveal globals.$ease-out map.get($hero-seq, accent) backwards;
     }
 
     .status-card {

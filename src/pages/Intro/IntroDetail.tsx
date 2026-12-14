@@ -22,7 +22,7 @@ const COMPETENCIES = [
         도구로
       </>
     ),
-    text: "동료들이 계산기로 하나하나 두드리던 상품 가격 계산을 사내 도구로 바꿨습니다. 디지털 교과서 PL 시절에는 작업 가이드와 프로세스를 정비해, 새벽 퇴근이 일상이던 팀이 대부분 정시에 퇴근하게 됐습니다.",
+    text: "상품마다 15~25분씩 계산기로 두드리던 가격 계산을 사내 도구로 바꿔, 담당 팀 전원이 쓰고 있습니다. 디지털 교과서 PL 시절에는 작업 가이드와 프로세스를 정비해, 새벽 퇴근이 일상이던 팀이 대부분 정시에 퇴근하게 됐습니다.",
   },
   {
     no: "03",
@@ -43,7 +43,7 @@ const IntroDetail = () => {
       <div className="section-inner">
         <div className="section-head" data-reveal>
           <div>
-            <div className="section-kicker">03 / CORE</div>
+            <div className="section-kicker">01 / CORE</div>
             <h2>핵심 역량</h2>
           </div>
           <p className="section-desc">

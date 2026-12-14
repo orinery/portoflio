@@ -38,7 +38,7 @@ const Experience = () => {
       <div className="section-inner">
         <div className="section-head" data-reveal>
           <div>
-            <div className="section-kicker">02 / CAREER</div>
+            <div className="section-kicker">03 / CAREER</div>
             <h2>경력</h2>
           </div>
           <p className="section-desc">
